@@ -2,7 +2,7 @@ import argparse
 import logging
 import pandas as pd
 
-
+logger = logging.getLogger(__name__)
 
 def parse_args():
     """Читает аргументы командной строки."""
@@ -32,7 +32,7 @@ def main():
     args = parse_args()
     df = read_csv(args.input)
     save_excel(df, args.output)
-    print(f"Готово: {args.output}")
+    logger.info("Готово: %s", args.output)
 
 
 if __name__ == "__main__":
