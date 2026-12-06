@@ -9,10 +9,14 @@ def parse_args():
     parser.add_argument("--output", required=True, help="путь к Excel-файлу")
     return parser.parse_args()
 
+def read_csv(path):
+    """Читает CSV-файл и возвращает DataFrame."""
+    return pd.read_csv(path)
 
 def main():
     args = parse_args()
-    print(f"Вход: {args.input}, выход: {args.output}")
+    df = read_csv(args.input)
+    print(df.head())
 
 
 if __name__ == "__main__":
