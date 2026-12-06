@@ -13,10 +13,16 @@ def read_csv(path):
     """Читает CSV-файл и возвращает DataFrame."""
     return pd.read_csv(path)
 
+
+def save_excel(df, path):
+    """Сохраняет DataFrame в Excel-файл."""
+    df.to_excel(path, index=False)
+
 def main():
     args = parse_args()
     df = read_csv(args.input)
-    print(df.head())
+    save_excel(df, args.output)
+    print(f"Готово: {args.output}")
 
 
 if __name__ == "__main__":
