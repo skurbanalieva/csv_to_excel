@@ -1,5 +1,7 @@
 import argparse
+import logging
 import pandas as pd
+
 
 
 def parse_args():
@@ -8,6 +10,13 @@ def parse_args():
     parser.add_argument("--input", required=True, help="путь к CSV-файлу")
     parser.add_argument("--output", required=True, help="путь к Excel-файлу")
     return parser.parse_args()
+
+def setup_logging():
+    logging.basicConfig(
+        level=logging.INFO,
+        format="%(asctime)s [%(levelname)s] %(message)s",
+        datefmt="%H:%M:%S",
+    )
 
 def read_csv(path):
     """Читает CSV-файл и возвращает DataFrame."""
@@ -19,6 +28,7 @@ def save_excel(df, path):
     df.to_excel(path, index=False)
 
 def main():
+    setup_logging()
     args = parse_args()
     df = read_csv(args.input)
     save_excel(df, args.output)
