@@ -1,6 +1,10 @@
 import argparse
 import logging
 import pandas as pd
+import sys
+
+if sys.version_info < (3, 14):
+    raise RuntimeError(f"Python 3.14+ required, you have {sys.version}")
 
 logger = logging.getLogger(__name__)
 

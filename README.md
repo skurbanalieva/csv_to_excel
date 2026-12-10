@@ -9,7 +9,8 @@ pip install -r requirements.txt
 python main.py --input data.csv --output result.xlsx
 
 ## Требования:
-- Python 3.11+ (проверить: `python --version`)
+## Требования
+- Python 3.14+ (проверено на 3.14)
 
 git clone <url>
 cd <project>
